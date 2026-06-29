@@ -1,1 +1,58 @@
 @import "tailwindcss";
+/* 自定义主题 */
+@theme {
+  --color-secondary: var(--color-neutral-200); /* 这正好是 neutral-200 的十六进制值 */
+}
+
+@utility bg-secondary-dark {
+  background-color:  var(--color-neutral-900); /* 这是 neutral-300 的十六进制值 */
+}
+
+
+/* 如果你还想为 hover 状态自定义，你可以直接在使用组件的 className 中控制，
+   或者如果你希望将它抽象成一个工具类，可以这样写： */
+@utility bg-secondary-hover {
+  background-color:  var(--color-neutral-300); /* 这是 neutral-300 的十六进制值 */
+}
+
+@utility border-secondary-border {
+  border-color:  var(--color-neutral-400); /* 这是 neutral-300 的十六进制值 */
+}
+
+@utility bg-secondary-border {
+  background-color:  var(--color-neutral-400); /* 这是 neutral-300 的十六进制值 */
+}
+
+@utility text-secondary-text {
+  color:  var(--color-neutral-500); /* 这是 neutral-300 的十六进制值 */
+}
+
+
+/* body {
+  scrollbar-width: thin;
+} */
+/* 
+body::-webkit-scrollbar {
+  background-color: transparent;
+  width: 8px;
+}
+
+body::-webkit-scrollbar-thumb {
+  background-color: #171717;
+  border-radius: 9999px;
+} */
+
+/* 只有body的滚动条用全局样式，侧边栏单独写，不用*通配符就不会有任何问题 */
+.scrollbar-hidden::-webkit-scrollbar {
+  /* scrollbar-width: thin */
+  width: 8px;
+  background: transparent;
+}
+.scrollbar-hidden::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-radius: 9999px;
+}
+.scrollbar-hidden:hover::-webkit-scrollbar-thumb {
+  background: #a3a3a3;
+  border-radius: 9999px;
+}
